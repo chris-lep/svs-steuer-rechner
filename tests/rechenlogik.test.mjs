@@ -118,3 +118,15 @@ test("Seite: das hidden-Attribut überstimmt eigene display-Regeln", () => {
   const html = readFileSync(SOURCE, "utf8");
   assert.match(html, /\[hidden\]\s*\{\s*display\s*:\s*none\s*!important\s*\}/);
 });
+
+test("Versionsvermerk im Footer = neuester Eintrag in CHANGELOG.md", () => {
+  // Versionen haben immer drei Teile (MAJOR.MINOR.PATCH), siehe CLAUDE.md.
+  const html = readFileSync(SOURCE, "utf8");
+  const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
+  const footer = html.match(/Version (\S+) · Werte recherchiert am/);
+  const newest = changelog.match(/^## (\S+) · (\d{2}\.\d{2}\.\d{4})$/m);
+  assert.ok(footer, "Versionsvermerk im Footer nicht gefunden");
+  assert.ok(newest, "Kein Eintrag „## X.Y.Z · TT.MM.JJJJ“ in CHANGELOG.md");
+  assert.match(newest[1], /^\d+\.\d+\.\d+$/, "Version im CHANGELOG hat nicht drei Teile");
+  assert.equal(footer[1], newest[1], "Footer und CHANGELOG nennen verschiedene Versionen");
+});

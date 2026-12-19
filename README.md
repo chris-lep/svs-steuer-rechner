@@ -66,7 +66,7 @@ node --test                     # Rechenlogik testen
 python3 tools/build_offline.py  # dist/ neu bauen (lädt die Schriften von npm)
 ```
 
-Geändert wird immer nur `src/svs-steuer-rechner.html`. Danach Tests laufen lassen, `dist/` neu bauen, mitcommitten und die Doku nachziehen. Bei jedem Push prüft GitHub Actions Tests und Build und bricht ab, wenn `dist/` nicht zu `src/` passt; von `main` wird die Seite automatisch veröffentlicht. Die Regeln dafür stehen in [CLAUDE.md](CLAUDE.md).
+Geändert wird immer nur `src/svs-steuer-rechner.html`. Danach Tests laufen lassen, `dist/` neu bauen, mitcommitten und die Doku nachziehen. Bei jedem Push prüft GitHub Actions Tests und Build und bricht ab, wenn `dist/` nicht zu `src/` passt; von `main` wird die Seite automatisch veröffentlicht. Jede Version hat ein Tag `vX.Y.Z` und ein [Release](https://github.com/chris-lep/svs-steuer-rechner/releases) mit der Offline-Datei; Änderungen stehen im [CHANGELOG](CHANGELOG.md). Die Regeln dafür stehen in [CLAUDE.md](CLAUDE.md).
 
 ## Stand der Werte
 

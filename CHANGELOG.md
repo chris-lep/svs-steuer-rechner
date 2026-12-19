@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.1 · 19.12.2026
+Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.PATCH. Jede Version hat ein Git-Tag `vX.Y.Z` und ein GitHub Release. Ältere Einträge hießen bis 2.0.1 teils nur „2.0“ und „1.0“.
+
+## 2.1.0 · 19.12.2026
 
 ### Neu
 - Öffentlich auf GitHub Pages: https://chris-lep.github.io/svs-steuer-rechner/. Ein GitHub-Actions-Workflow testet, baut, prüft, dass `dist/` aktuell ist, und veröffentlicht die Seite.
@@ -11,13 +13,14 @@
 - Unfallversicherung 2027 (voraussichtlich) €13,56 statt €13,55: Fortschreibung des SVS-Werts 2026 (€12,96) statt des WKO-Werts (€12,95). Referenzbeispiel 2027 bei €42.000: SVS 9.948,02, Steuer 3.154,96, Netto 28.897,03.
 - Der Hinweis unter der Versicherungsgrenze nimmt den Betrag aus den Jahreswerten statt aus festem Text.
 - `LICENSE` nennt den Rechteinhaber.
+- Versionen haben jetzt immer drei Teile; ein Test prüft, dass Footer und CHANGELOG dieselbe Version nennen. Ablauf für Releases in `CLAUDE.md`.
 
 ## 2.0.1 · 19.12.2026
 
 ### Korrigiert
 - Der Hinweis „Unter der Versicherungsgrenze“ war in der Offline-Datei immer sichtbar, auch bei ausreichendem Gewinn. Ursache: `.note{display:flex}` hat das `hidden`-Attribut überstimmt. Die Seite enthält jetzt `[hidden]{display:none!important}`; ein Test sichert das ab. Die Rechenwerte waren nicht betroffen.
 
-## 2.0 · 19.12.2026
+## 2.0.0 · 19.12.2026
 
 ### Neu
 - Gewinn wahlweise pro Monat oder pro Jahr eingeben; beim Umschalten wird der Wert umgerechnet und der Regler angepasst.
@@ -33,6 +36,6 @@
 - Die Versicherungsgrenze wird mit den Einkünften nach Gewinnfreibetrag verglichen und greift damit ab etwa €7.780 Jahresgewinn.
 - Unter der Versicherungsgrenze fällt keine Unfallversicherung an.
 
-## 1.0 · 03.07.2026
+## 1.0.0 · 03.07.2026
 
 - Erste Version: monatlicher Gewinn, SVS-Beiträge und Einkommensteuer 2026, Anzeige pro Monat oder Jahr.

@@ -1,6 +1,6 @@
 # Werte und Quellen
 
-Alle Zahlenwerte, die der Rechner verwendet, mit Status und Herkunft. Recherchiert am 03.07.2026 (Version 1.0) und am 19.12.2026 (Version 2.0; am selben Tag für Version 2.1 erneut geprüft: Tarifstufen 2026 und 2027, Unfallversicherung 2026, SV-Werte 2027 laut KPMG). Im Code stehen sie im Objekt `YEARS` und in den Konstanten oben im Script von `src/svs-steuer-rechner.html`.
+Alle Zahlenwerte, die der Rechner verwendet, mit Status und Herkunft. Recherchiert am 03.07.2026 (Version 1.0.0) und am 19.12.2026 (Version 2.0.0; am selben Tag für Version 2.1.0 erneut geprüft: Tarifstufen 2026 und 2027, Unfallversicherung 2026, SV-Werte 2027 laut KPMG). Im Code stehen sie im Objekt `YEARS` und in den Konstanten oben im Script von `src/svs-steuer-rechner.html`.
 
 ## Sozialversicherung (SVS, Neue Selbständige)
 

@@ -25,7 +25,7 @@ Einmal im Jahr (oder wenn voraussichtliche Werte kundgemacht werden) die Werte a
 3. **Prüfen, ob sich Sätze geändert haben** (PV 18,5 %, KV 6,8 %, SV 1,53 %, Steuersätze, Grundfreibetrag). Falls ja: Konstanten anpassen und die Prozentangaben in den Beschriftungen der Detailtabelle mitziehen.
 4. **Jahresumschalter** im Markup um einen Button erweitern, Listener ergänzen und den Standard in `state.year` setzen. `setYear` vergleicht derzeit nur 2026/2027 über `setPressed`; bei mehr als zwei Jahren auf eine Schleife über alle Buttons umstellen.
 5. **Footer-Tabelle** und den Satz zu voraussichtlichen Werten anpassen; älteste Spalte bei Bedarf entfernen.
-6. **Versionsvermerk** im Footer und **CHANGELOG.md** aktualisieren.
+6. **Versionsvermerk** im Footer und **CHANGELOG.md** aktualisieren (neues Jahr: MINOR, nur endgültige Werte: PATCH). Danach Tag und Release wie in `CLAUDE.md` unter „Versionen und Releases“.
 7. **Tests:** Referenzbeispiel für das neue Jahr in `tests/rechenlogik.test.mjs` ergänzen (vorher von Hand nachrechnen, wie in [berechnung.md](berechnung.md)), Tarif-Test für die neuen Grenzen, Schleifen über `[2026, 2027]` erweitern.
 8. `node --test` und `python3 tools/build_offline.py` ausführen.
 9. Seite öffnen und das Referenzbeispiel gegen die Doku prüfen.
