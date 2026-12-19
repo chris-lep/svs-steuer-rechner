@@ -4,11 +4,20 @@ Der Rechner deckt einen klar umrissenen Fall ab. Dieses Dokument beschreibt ihn,
 
 ## Der abgedeckte Fall
 
-- Eine natürliche Person, versichert als **Neue Selbständige** nach § 2 Abs. 1 Z 4 GSVG (zum Beispiel Physiotherapie, Psychotherapie, Vortragende, freie Berufe ohne Kammer-Pflichtversicherung).
+- Eine natürliche Person, versichert als **Neue Selbständige** nach § 2 Abs. 1 Z 4 GSVG (Selbständige ohne Gewerbeschein und ohne eigene Kammer, zum Beispiel Physio-, Psycho- und Ergotherapie, Logopädie, Diätologie, Hebammen, Vortragende, Trainer:innen, Journalist:innen, Kunstschaffende, Sachverständige). Die Rechnung ist für alle diese Berufe gleich; nichts darin ist berufsspezifisch.
 - **Einnahmen-Ausgaben-Rechnung** mit tatsächlichen Betriebsausgaben.
 - **Keine anderen Einkünfte** im Jahr: kein Dienstverhältnis, keine Pension, keine Vermietung, kein Kapitalertrag über die Endbesteuerung hinaus.
 - Ganzjährige Tätigkeit, Gewinn gleichmäßig über das Jahr.
 - Ergebnis sind die **endgültigen** Beiträge und die Steuer für das Jahr, also die Werte, die nach dem Steuerbescheid feststehen.
+
+## Für wen der Rechner nicht passt
+
+| Gruppe | Was anders ist |
+|---|---|
+| Gewerbetreibende mit Gewerbeschein (WKO-Mitglieder) | pflichtversichert ab dem ersten Euro, keine Versicherungsgrenze, Unfallversicherung immer; unter etwa €7.780 Jahresgewinn zeigt der Rechner deshalb fälschlich keine SVS. Zusätzlich gibt es Ausnahmen wie die Kleinunternehmer-Befreiung. |
+| Kammerberufe (Ärzt:innen, Rechtsanwält:innen, Notar:innen, Apotheker:innen, Ziviltechniker:innen, Tierärzt:innen, Patentanwält:innen) | eigene Versorgungseinrichtungen der Kammern oder Opting-out, teils andere Gesetze (FSVG) |
+| Land- und Forstwirtschaft | Versicherung nach BSVG |
+| Kunstschaffende | Rechnung passt, aber Zuschüsse des Künstler-Sozialversicherungsfonds sind nicht berücksichtigt |
 
 ## Was nicht abgebildet ist
 
@@ -19,7 +28,7 @@ Der Rechner deckt einen klar umrissenen Fall ab. Dieses Dokument beschreibt ihn,
 | Absetzbeträge (Familienbonus Plus, Alleinverdiener, Unterhalt) | Steuer zu hoch | Werden von der Tarifsteuer abgezogen, nicht vom Einkommen; Familienbonus ist auf die Steuer begrenzt |
 | Sonderausgaben, außergewöhnliche Belastungen, Kirchenbeitrag | Steuer zu hoch | mindern das Einkommen vor dem Tarif |
 | Betriebsausgabenpauschalierung (Basispauschalierung, Kleinunternehmerpauschalierung) | abhängig vom Fall | Eingabe Umsatz statt Gewinn; nur Grundfreibetrag möglich |
-| Umsatzsteuer | keine | Heilbehandlungen als Physiotherapeut:in sind in der Regel unecht befreit; Gewinn ist ohnehin netto einzugeben |
+| Umsatzsteuer | keine, wenn der Gewinn ohne Umsatzsteuer eingegeben wird | Heilbehandlungen (z. B. Physiotherapie) sind in der Regel unecht befreit; andere Berufe sind bis zur Kleinunternehmergrenze befreit oder verrechnen Umsatzsteuer. Für den Rechner zählen in jedem Fall Einnahmen und Ausgaben ohne Umsatzsteuer. |
 | Vorläufige Beitragsvorschreibung der ersten drei Jahre | Liquidität: anfangs geringere Vorschreibung, später Nachzahlung | Zahlungsverlauf mit Mindestvorschreibung und Nachbemessung darstellen; Selbständigenvorsorge wird nicht nachbemessen. Am 19.12.2026 bewusst zurückgestellt. |
 | Einkommensteuer-Vorauszahlungen | nur Zeitpunkt der Zahlung | Vorauszahlungen richten sich nach dem letzten Bescheid |
 | Beitragszuschlag bei verspäteter Meldung (9,3 %) | SVS zu niedrig, falls die Überschreitung der Versicherungsgrenze nicht rechtzeitig gemeldet wird | als Hinweis im Rechner enthalten |

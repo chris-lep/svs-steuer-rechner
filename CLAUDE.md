@@ -4,7 +4,7 @@ Anleitung für Claude-Code-Sessions in diesem Projekt. Zuerst diese Datei lesen,
 
 ## Worum es geht
 
-Ein Rechner (eine einzelne HTML-Datei mit CSS und JavaScript, ohne Framework) für Neue Selbständige in Österreich. Aus dem Gewinn vor SVS und Steuer berechnet er endgültige SVS-Beiträge, Einkommensteuer und Netto für 2026 oder 2027. Sprache der Oberfläche und der Doku: Deutsch (Österreich).
+Ein Rechner (eine einzelne HTML-Datei mit CSS und JavaScript, ohne Framework) für Neue Selbständige in Österreich, also Selbständige ohne Gewerbeschein und ohne eigene Kammer (nicht berufsspezifisch; Physiotherapie war nur der Ausgangsfall). Aus dem Gewinn vor SVS und Steuer berechnet er endgültige SVS-Beiträge, Einkommensteuer und Netto für 2026 oder 2027. Sprache der Oberfläche und der Doku: Deutsch (Österreich).
 
 ## Befehle
 

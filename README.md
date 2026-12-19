@@ -2,11 +2,13 @@
 
 **Rechner öffnen: [chris-lep.github.io/svs-steuer-rechner](https://chris-lep.github.io/svs-steuer-rechner/)**
 
-Ein Rechner im Browser, der für Neue Selbständige in Österreich, zum Beispiel Physiotherapeutinnen und Physiotherapeuten, aus dem Gewinn schätzt:
+Ein Rechner im Browser, der für Neue Selbständige in Österreich (zum Beispiel in Physio-, Psycho- oder Ergotherapie, als Vortragende, Trainer:innen, Journalist:innen oder Kunstschaffende) aus dem Gewinn schätzt:
 
 - die **endgültigen SVS-Beiträge** (Pensions-, Kranken- und Unfallversicherung, Selbständigenvorsorge),
 - die **Einkommensteuer** und
 - was **netto** bleibt.
+
+Neue Selbständige sind Selbständige ohne Gewerbeschein und ohne eigene Kammer (§ 2 Abs. 1 Z 4 GSVG). Für Gewerbetreibende, Kammerberufe und die Landwirtschaft gelten andere Regeln; dafür passt der Rechner nicht, siehe [docs/annahmen-und-grenzen.md](docs/annahmen-und-grenzen.md).
 
 Der Gewinn lässt sich pro Monat oder pro Jahr eingeben, das Ergebnis pro Monat oder pro Jahr anzeigen. Gerechnet wird wahlweise mit den Werten für 2026 oder 2027.
 

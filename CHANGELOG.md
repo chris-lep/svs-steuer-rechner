@@ -2,6 +2,13 @@
 
 Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.PATCH. Jede Version hat ein Git-Tag `vX.Y.Z` und ein GitHub Release. Ältere Einträge hießen bis 2.0.1 teils nur „2.0“ und „1.0“.
 
+## 2.1.1 · 19.12.2026
+
+### Geändert
+- Die Seite richtet sich an alle Neuen Selbständigen, nicht nur an die Physiotherapie: Kopfzeile, Beschreibung und README nennen mehrere Berufe als Beispiele. Die Rechnung ändert sich nicht.
+- Footer und `docs/annahmen-und-grenzen.md` sagen ausdrücklich, für wen der Rechner nicht passt: Gewerbetreibende mit Gewerbeschein, Kammerberufe, Landwirtschaft.
+- Hinweis zur Umsatzsteuer gilt jetzt allgemein, nicht nur für Heilbehandlungen.
+
 ## 2.1.0 · 19.12.2026
 
 ### Neu
