@@ -1,0 +1,505 @@
+<title>SVS- und Steuerrechner</title>
+<meta name="description" content="Rechner für Neue Selbständige in Österreich: schätzt aus dem Gewinn die endgültigen SVS-Beiträge, die Einkommensteuer und das Netto für 2026 und 2027. Läuft im Browser, speichert keine Eingaben.">
+<meta name="claude:search" content="Rechner für neue Selbständige in Österreich, etwa Physiotherapeutinnen und Physiotherapeuten: Aus dem Gewinn pro Monat oder Jahr schätzt er SVS-Beiträge, Einkommensteuer und Netto für 2026 oder 2027. Ein Regler stellt den Gewinn ein, ein farbiger Balken teilt ihn in Netto, SVS und Steuer, darunter steht die Aufschlüsselung nach Pensions-, Kranken- und Unfallversicherung, Selbständigenvorsorge, Gewinnfreibetrag und Steuertarif. Auch bekannt als SVS-Rechner, Einkommensteuerrechner oder Netto-Rechner für Selbständige.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#16211d; --bg:#e7ecea; --panel:#ffffff; --panel-soft:#f3f6f5;
+    --line:#ccd5d2; --line-soft:#dde4e2; --muted:#56655f;
+    --netto:#0d6e64; --netto-soft:#0d6e6420;
+    --svs:#2f4b6e; --steuer:#b0691c;
+    --on-seg:#ffffff; --on-ink:#ffffff;
+    --note-bg:#b0691c18; --note-line:#b0691c40; --note-ink:#5a4111;
+    --radius:14px; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme=light]){
+      color-scheme:dark;
+      --ink:#e4ebe8; --bg:#101715; --panel:#17211e; --panel-soft:#1d2925;
+      --line:#2d3b36; --line-soft:#24312c; --muted:#9aaba5;
+      --netto:#43b5a6; --netto-soft:#43b5a62a;
+      --svs:#86a6cf; --steuer:#e2a24f;
+      --on-seg:#0c1311; --on-ink:#101715;
+      --note-bg:#e2a24f14; --note-line:#e2a24f40; --note-ink:#f0cf9e;
+    }
+  }
+  :root[data-theme=dark]{
+    color-scheme:dark;
+    --ink:#e4ebe8; --bg:#101715; --panel:#17211e; --panel-soft:#1d2925;
+    --line:#2d3b36; --line-soft:#24312c; --muted:#9aaba5;
+    --netto:#43b5a6; --netto-soft:#43b5a62a;
+    --svs:#86a6cf; --steuer:#e2a24f;
+    --on-seg:#0c1311; --on-ink:#101715;
+    --note-bg:#e2a24f14; --note-line:#e2a24f40; --note-ink:#f0cf9e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  /* hidden muss jedes display überstimmen (z. B. .note{display:flex}) */
+  [hidden]{display:none!important}
+  body{
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5; font-size:16px;
+    padding-block:clamp(20px,4vw,56px);
+    padding-left:max(5vw,16px,env(safe-area-inset-left,0px));
+    padding-right:max(5vw,16px,env(safe-area-inset-right,0px));
+    display:flex; justify-content:center; overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .wrap{width:100%;max-width:860px}
+
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .kicker{font-size:.85rem;font-weight:500;color:var(--netto)}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(2rem,6vw,3rem);
+     line-height:1.04;letter-spacing:-.02em;margin:.4rem 0 .6rem}
+  .lede{color:var(--muted);max-width:56ch;font-size:clamp(.95rem,2.6vw,1.05rem)}
+  section{margin-top:clamp(20px,4vw,30px)}
+
+  /* segmented toggles */
+  .seg-toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg-toggle button{font:500 .88rem "IBM Plex Sans",sans-serif;border:none;background:transparent;color:var(--muted);
+    min-height:36px;padding:0 15px;border-radius:999px;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+  .seg-toggle button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+  .seg-toggle button:focus-visible{outline:2px solid var(--netto);outline-offset:2px}
+  .year-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .year-hint{font-size:.76rem;color:var(--muted);text-align:right;max-width:24ch}
+
+  /* input */
+  .input-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,26px)}
+  .input-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .field-label{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.1rem}
+  .field-hint{color:var(--muted);font-size:.84rem;margin-top:2px}
+  .input-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .amount-box{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;
+    padding:6px 12px;background:var(--panel-soft);transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+  .amount-box:focus-within{border-color:var(--netto);box-shadow:0 0 0 3px var(--netto-soft)}
+  .amount-box .euro{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:1.15rem}
+  #amount{font:600 1.4rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);
+    border:none;background:transparent;width:7ch;text-align:right;outline:none;-moz-appearance:textfield;min-height:36px}
+  #amount::-webkit-outer-spin-button,#amount::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+  .slider-row{margin-top:18px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+  input[type=range]:focus{outline:none}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;
+    background:linear-gradient(90deg,var(--netto) var(--fill,35%),var(--line) var(--fill,35%))}
+  input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--netto)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-9px;width:24px;height:24px;border-radius:50%;
+    background:var(--panel);border:2px solid var(--netto);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--netto)}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--netto-soft)}
+  .ticks{display:flex;justify-content:space-between;color:var(--muted);font:500 .74rem "JetBrains Mono",monospace}
+
+  /* result */
+  .result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .result-head .lbl{font-size:.88rem;color:var(--muted)}
+  .headline{margin-top:14px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.6rem,11vw,4.6rem);
+    line-height:.92;color:var(--netto);letter-spacing:-.03em}
+  .cap{color:var(--muted);font-size:.95rem;padding-bottom:.45rem}
+  .cap b{color:var(--ink);font-weight:600}
+
+  .flow{margin-top:22px}
+  .flow-bar{display:flex;height:52px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+  .flow-bar div{position:relative;transition:width .5s var(--ease);overflow:hidden}
+  #seg-netto{background:var(--netto)} #seg-svs{background:var(--svs)} #seg-steuer{background:var(--steuer)}
+  .pct{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--on-seg);
+    font:600 .9rem "JetBrains Mono",monospace;white-space:nowrap}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.84rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;flex:none}
+
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+  @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;border-top:3px solid var(--line)}
+  .card .k{font-size:.84rem;color:var(--muted);font-weight:500}
+  .card .v{font:700 1.7rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.02em}
+  .card .sub{font:500 .78rem "JetBrains Mono",monospace;color:var(--muted);margin-top:4px}
+  .c-net{border-top-color:var(--netto)} .c-net .v{color:var(--netto)}
+  .c-svs{border-top-color:var(--svs)} .c-svs .v{color:var(--svs)}
+  .c-tax{border-top-color:var(--steuer)} .c-tax .v{color:var(--steuer)}
+
+  /* note */
+  .note{display:flex;gap:11px;align-items:flex-start;background:var(--note-bg);border:1px solid var(--note-line);
+    border-radius:12px;padding:13px 15px;margin-top:18px;font-size:.88rem;color:var(--note-ink)}
+  .note svg{flex:none;margin-top:3px}
+
+  /* detail */
+  .detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,26px);margin-top:22px}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,40px)}
+  @media(max-width:620px){.detail-grid{grid-template-columns:minmax(0,1fr);gap:26px}}
+  h2{font:600 1rem "Space Grotesk",sans-serif;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  h2 i{width:10px;height:10px;border-radius:2px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-soft);gap:12px}
+  .row .label{font-size:.93rem}
+  .row small{color:var(--muted);font-size:.8rem}
+  .row .val{font:500 .95rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row.total{border-top:1.5px solid var(--ink);border-bottom:none;margin-top:4px;padding-top:11px}
+  .row.total .label{font-weight:600;font-family:"Space Grotesk",sans-serif}
+  .row.total .val{font-weight:700}
+  .row.sub-row{border-bottom:none;padding:4px 0}
+  .row.sub-row .label,.row.sub-row .val{color:var(--muted);font-size:.84rem}
+  .metrics{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .mk{font-size:.8rem;color:var(--muted)}
+  .mv{font:600 1.15rem "JetBrains Mono",monospace;margin-top:2px}
+
+  /* footer */
+  footer{margin-top:30px;font-size:.86rem;color:var(--muted);line-height:1.65}
+  footer h3{font:600 .95rem "Space Grotesk",sans-serif;color:var(--ink);margin-bottom:8px}
+  footer ul{list-style:none;display:grid;gap:6px}
+  footer li{padding-left:16px;position:relative}
+  footer li::before{content:"·";position:absolute;left:4px;color:var(--netto);font-weight:700}
+  footer b{color:var(--ink);font-weight:600}
+  .tablewrap{overflow-x:auto;margin-top:16px}
+  table{border-collapse:collapse;width:100%;font-size:.84rem}
+  th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--ink);font-weight:600}
+  td.n{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+  .sources{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .sources a,.legal a{color:var(--svs);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+  .sources a:hover,.legal a:hover{text-decoration-color:var(--svs)}
+  .legal{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;display:grid;gap:8px}
+  .disclaimer{margin-top:14px;font-size:.8rem;font-style:italic}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="kicker">Neue Selbständige · Physiotherapie · Österreich</div>
+      <h1>Was vom Gewinn übrig bleibt.</h1>
+      <p class="lede">Gib deinen ungefähren Gewinn ein, pro Monat oder pro Jahr. Der Rechner schätzt die endgültigen SVS-Beiträge, die Einkommensteuer und was dir netto bleibt.</p>
+    </div>
+    <div class="year-wrap">
+      <div class="seg-toggle" role="group" aria-label="Steuerjahr">
+        <button id="y2026" aria-pressed="false">2026</button>
+        <button id="y2027" aria-pressed="true">2027</button>
+      </div>
+      <div class="year-hint" id="year-hint"></div>
+    </div>
+  </header>
+
+  <section class="input-card">
+    <div class="input-head">
+      <div>
+        <div class="field-label">Gewinn</div>
+        <div class="field-hint">vor SVS und Steuer, also Einnahmen minus Betriebsausgaben</div>
+      </div>
+      <div class="input-controls">
+        <label class="amount-box" for="amount">
+          <span class="euro">€</span>
+          <input id="amount" type="number" inputmode="numeric" min="0" step="50" value="3500" aria-label="Gewinn in Euro">
+        </label>
+        <div class="seg-toggle" role="group" aria-label="Gewinn eingeben pro">
+          <button id="in-month" aria-pressed="true">pro Monat</button>
+          <button id="in-year" aria-pressed="false">pro Jahr</button>
+        </div>
+      </div>
+    </div>
+    <div class="slider-row">
+      <input id="slider" type="range" min="0" max="10000" step="50" value="3500" aria-label="Gewinn einstellen">
+      <div class="ticks" id="ticks"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="result-head">
+      <span class="lbl">Ergebnis anzeigen</span>
+      <div class="seg-toggle" role="group" aria-label="Ergebnis anzeigen pro">
+        <button id="out-month" aria-pressed="true">pro Monat</button>
+        <button id="out-year" aria-pressed="false">pro Jahr</button>
+      </div>
+    </div>
+    <div class="headline">
+      <div class="big num" id="net-big">–</div>
+      <div class="cap">bleiben netto <span id="period-word">pro Monat</span><br>von <b id="gross-cap">–</b> Gewinn</div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-bar" aria-hidden="true">
+        <div id="seg-netto"><span class="pct" id="pct-netto"></span></div>
+        <div id="seg-svs"><span class="pct" id="pct-svs"></span></div>
+        <div id="seg-steuer"><span class="pct" id="pct-steuer"></span></div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--netto)"></i>Netto</span>
+        <span><i class="dot" style="background:var(--svs)"></i>SVS-Beiträge</span>
+        <span><i class="dot" style="background:var(--steuer)"></i>Einkommensteuer</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card c-net"><div class="k">Netto</div><div class="v" id="c-net">–</div><div class="sub" id="c-net-sub"></div></div>
+      <div class="card c-svs"><div class="k">SVS-Beiträge</div><div class="v" id="c-svs">–</div><div class="sub" id="c-svs-sub"></div></div>
+      <div class="card c-tax"><div class="k">Einkommensteuer</div><div class="v" id="c-tax">–</div><div class="sub" id="c-tax-sub"></div></div>
+    </div>
+  </section>
+
+  <div class="note" id="grenze-note" hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L15 14H1L8 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5v.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <div id="grenze-text"></div>
+  </div>
+
+  <section class="detail">
+    <div class="detail-grid">
+      <div>
+        <h2><i style="background:var(--svs)"></i>Sozialversicherung (SVS)</h2>
+        <div class="row"><span class="label">Pensionsversicherung <small>18,5 %</small></span><span class="val" id="d-pv">–</span></div>
+        <div class="row"><span class="label">Krankenversicherung <small>6,8 %</small></span><span class="val" id="d-kv">–</span></div>
+        <div class="row"><span class="label">Selbständigenvorsorge <small>1,53 %</small></span><span class="val" id="d-sv">–</span></div>
+        <div class="row"><span class="label">Unfallversicherung <small id="d-uv-note">fix</small></span><span class="val" id="d-uv">–</span></div>
+        <div class="row total"><span class="label">SVS gesamt</span><span class="val" id="d-svs-total" style="color:var(--svs)">–</span></div>
+        <div class="row sub-row"><span class="label">Beitragsgrundlage</span><span class="val" id="d-bgl">–</span></div>
+      </div>
+      <div>
+        <h2><i style="background:var(--steuer)"></i>Einkommensteuer</h2>
+        <div class="row"><span class="label">Gewinn <small>nach SVS</small></span><span class="val" id="d-gewinn">–</span></div>
+        <div class="row"><span class="label">Gewinnfreibetrag <small>15 %, max. €4.950</small></span><span class="val" id="d-gfb">–</span></div>
+        <div class="row"><span class="label">Zu versteuern</span><span class="val" id="d-zve">–</span></div>
+        <div class="row total"><span class="label">Einkommensteuer</span><span class="val" id="d-tax" style="color:var(--steuer)">–</span></div>
+        <div class="row sub-row"><span class="label">Grenz- / Durchschnittssteuersatz</span><span class="val" id="d-rates">–</span></div>
+      </div>
+    </div>
+    <div class="metrics">
+      <div><div class="mk">Abgaben gesamt</div><div class="mv" id="m-quote">–</div></div>
+      <div><div class="mk">Zur Seite legen</div><div class="mv" id="m-reserve">–</div></div>
+      <div><div class="mk">Jeder weitere €100 Gewinn bringt netto</div><div class="mv" id="m-marginal">–</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <h3>So rechnet der Rechner</h3>
+    <ul>
+      <li>Für Neue Selbständige mit Einnahmen-Ausgaben-Rechnung und ohne weitere Einkünfte (kein Dienstverhältnis, keine Pension).</li>
+      <li>SVS-Beitragsgrundlage = Gewinn vor SVS minus Selbständigenvorsorge, Unfallversicherung und Gewinnfreibetrag. Das entspricht den Einkünften laut Steuerbescheid plus den hinzugerechneten Pensions- und Krankenversicherungsbeiträgen. Sie liegt mindestens bei der Mindest- und höchstens bei der Höchstbeitragsgrundlage.</li>
+      <li>Pflichtversichert ist man erst, wenn die Einkünfte nach Gewinnfreibetrag die Versicherungsgrenze von €6.613,20 im Jahr übersteigen, also ab etwa €7.780 Jahresgewinn. Darunter fallen keine SVS-Beiträge an, auch keine Unfallversicherung.</li>
+      <li>Alle SVS-Beiträge mindern als Betriebsausgabe den steuerlichen Gewinn. Abgezogen wird der automatische Grundfreibetrag von 15 % (bis €33.000 Gewinn). Der investitionsbedingte Gewinnfreibetrag, Sonderausgaben und Absetzbeträge wie der Familienbonus sind nicht enthalten.</li>
+      <li>Gezeigt werden die <b>endgültigen</b> Jahresbeträge. In den ersten drei Jahren schreibt die SVS meist nur Mindestbeiträge vor und rechnet die Differenz nach dem Steuerbescheid nach. „Zur Seite legen“ zeigt, wie viel man dafür laufend zurücklegen sollte.</li>
+    </ul>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Wert</th><th>2026</th><th>2027</th></tr></thead>
+        <tbody>
+          <tr><td>Steuerfrei bis</td><td class="n">€13.539</td><td class="n">€13.846</td></tr>
+          <tr><td>20 % / 30 % / 40 % bis</td><td class="n">21.992 / 36.458 / 70.365</td><td class="n">22.491 / 37.285 / 71.960</td></tr>
+          <tr><td>48 % bis, darüber 50 %</td><td class="n">104.859</td><td class="n">107.236</td></tr>
+          <tr><td>SVS-Mindestgrundlage / Jahr</td><td class="n">€6.613,20</td><td class="n">€6.613,20</td></tr>
+          <tr><td>SVS-Höchstgrundlage / Jahr</td><td class="n">€97.020</td><td class="n">€103.740*</td></tr>
+          <tr><td>Unfallversicherung / Monat</td><td class="n">€12,96</td><td class="n">€13,56*</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:6px;font-size:.8rem">* voraussichtlich, noch nicht kundgemacht. Die Unfallversicherung 2027 ist aus dem Wert 2026 und der Aufwertungszahl 1,046 geschätzt.</p>
+
+    <div class="sources">
+      <h3>Quellen</h3>
+      <a href="https://www.svs.at/cdscontent/?contentid=10007.816638">SVS: vorläufige Beitragsgrundlage, Unfallversicherung</a> ·
+      <a href="https://www.svs.at/cdscontent/?contentid=10007.816718&portal=svsportal">SVS: Versicherungsgrenze</a> ·
+      <a href="https://www.wko.at/sozialversicherung/gewerbliche-sozialversicherungsbeitraege-ausmass">WKO: Beitragssätze</a> ·
+      <a href="https://www.wko.at/sozialversicherung/gewerbliche-sozialversicherungsbeitraege-grundlage">WKO: endgültige Beitragsgrundlage</a> ·
+      <a href="https://kpmg.com/at/de/media/newsletter/tax-news/2026/10/tn-kmu-sozialversicherungswerte-2027.html">KPMG: SV-Werte 2027</a> ·
+      <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html">USP: Tarifstufen 2026</a> ·
+      <a href="https://www.steuerservice.at/steuerstufen-und-absetzbetraege-2027-steigen-um-227-prozent/">Tarifstufen 2027</a> ·
+      <a href="https://www.wko.at/steuern/der-gewinnfreibetrag">WKO: Gewinnfreibetrag</a> ·
+      <a href="https://www.wko.at/steuern/neuerungen-gewinnfreibetrag-ab-2027">WKO: Gewinnfreibetrag ab 2027</a>
+    </div>
+    <p class="disclaimer">Schätzung zur Orientierung, ohne Steuer-, Rechts- oder Finanzberatung. Alle Angaben ohne Gewähr. Für Richtigkeit, Vollständigkeit und Aktualität der Werte und Ergebnisse wird keine Haftung übernommen, soweit das gesetzlich zulässig ist. Die Nutzung erfolgt auf eigene Verantwortung. Verbindlich sind allein die Bescheide von SVS und Finanzamt; bei Entscheidungen hilft eine Steuerberatung.</p>
+    <p class="disclaimer" style="font-style:normal">Version 2.1 · Werte recherchiert am 19.12.2026</p>
+    <div class="legal">
+      <p><b>Datenschutz:</b> Der Rechner speichert keine Eingaben und sendet sie nirgendwohin; gerechnet wird nur im Browser. Die öffentliche Fassung liegt auf GitHub Pages. Beim Aufruf verarbeitet GitHub technisch nötige Zugriffsdaten wie die IP-Adresse (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>).</p>
+      <p>Quellcode, Fehler und Wünsche: <a href="https://github.com/chris-lep/svs-steuer-rechner">GitHub</a></p>
+      <p><b>Offenlegung gemäß § 25 Mediengesetz</b><br>
+        Medieninhaber: Christopher Lepenik, Wien<br>
+        Grundlegende Richtung: unentgeltlicher, privat erstellter Rechner zur Schätzung von SVS-Beiträgen und Einkommensteuer für Neue Selbständige in Österreich.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+  // ---- Konstanten ----
+  const PV = 0.185, KV = 0.068, SV = 0.0153;
+  const GFB_RATE = 0.15, GFB_CAP = 33000;
+  const YEARS = {
+    2026: { minBgl: 6613.20, maxBgl: 97020,  uvMonth: 12.96, prelim: false,
+            brackets: [13539, 21992, 36458, 70365, 104859, 1000000] },
+    2027: { minBgl: 6613.20, maxBgl: 103740, uvMonth: 13.56, prelim: true,
+            brackets: [13846, 22491, 37285, 71960, 107236, 1000000] },
+  };
+  const RATES = [0, 0.20, 0.30, 0.40, 0.48, 0.50, 0.55];
+  const SLIDER = { month: { max: 10000, step: 50 }, year: { max: 120000, step: 500 } };
+  const FIXPOINT_ITERATIONS = 40;
+
+  const eur = new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const eurCent = new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
+  const pct = v => (v * 100).toLocaleString("de-AT", { maximumFractionDigits: 1 }) + " %";
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+
+  function incomeTax(zve, brackets) {
+    let tax = 0, prev = 0;
+    for (let i = 0; i < RATES.length; i++) {
+      const up = i < brackets.length ? brackets[i] : Infinity;
+      if (zve <= up) return tax + (zve - prev) * RATES[i];
+      tax += (up - prev) * RATES[i];
+      prev = up;
+    }
+    return tax;
+  }
+  function marginalRate(zve, brackets) {
+    const i = brackets.findIndex(up => zve <= up);
+    return RATES[i === -1 ? RATES.length - 1 : i];
+  }
+  const grundfreibetrag = gewinn => clamp(gewinn, 0, GFB_CAP) * GFB_RATE;
+
+  // Jahresgewinn vor SVS und Steuer -> alle Beträge pro Jahr
+  function compute(G, Y) {
+    let pv = 0, kv = 0, sv = 0, uv = 0, bgl = 0, svs = 0;
+    const pflicht = G - grundfreibetrag(G) > Y.minBgl;
+
+    if (pflicht) {
+      uv = Y.uvMonth * 12;
+      // Beitragsgrundlage hängt über den Gewinnfreibetrag von den Beiträgen ab: Fixpunkt
+      for (let i = 0; i < FIXPOINT_ITERATIONS; i++) {
+        const gfb = grundfreibetrag(G - svs);
+        bgl = clamp((G - uv - gfb) / (1 + SV), Y.minBgl, Y.maxBgl);
+        svs = bgl * (PV + KV + SV) + uv;
+      }
+      pv = bgl * PV; kv = bgl * KV; sv = bgl * SV;
+    }
+
+    const gewinnSt = G - svs;
+    const gfb = grundfreibetrag(gewinnSt);
+    const zve = Math.max(0, gewinnSt - gfb);
+    const tax = incomeTax(zve, Y.brackets);
+    return { G, pflicht, bgl, pv, kv, sv, uv, svs, gewinnSt, gfb, zve, tax,
+             net: G - svs - tax,
+             marginal: marginalRate(zve, Y.brackets),
+             avg: zve > 0 ? tax / zve : 0 };
+  }
+
+  // ---- Zustand und DOM ----
+  const $ = id => document.getElementById(id);
+  const amount = $("amount"), slider = $("slider");
+  const state = { year: 2027, inUnit: "month", outUnit: "month" };
+
+  function setPressed(a, b, aOn) {
+    $(a).setAttribute("aria-pressed", aOn);
+    $(b).setAttribute("aria-pressed", !aOn);
+  }
+
+  function setYear(y) {
+    state.year = y;
+    setPressed("y2026", "y2027", y === 2026);
+    render();
+  }
+
+  function setInUnit(unit) {
+    if (unit === state.inUnit) return;
+    const v = Math.max(0, Number(amount.value) || 0);
+    const converted = unit === "year" ? v * 12 : v / 12;
+    const cfg = SLIDER[unit];
+    state.inUnit = unit;
+    setPressed("in-month", "in-year", unit === "month");
+    slider.max = cfg.max; slider.step = cfg.step; amount.step = cfg.step;
+    amount.value = Math.round(converted / cfg.step) * cfg.step;
+    slider.value = Math.min(amount.value, cfg.max);
+    renderTicks();
+    render();
+  }
+
+  function setOutUnit(unit) {
+    state.outUnit = unit;
+    setPressed("out-month", "out-year", unit === "month");
+    $("period-word").textContent = unit === "month" ? "pro Monat" : "pro Jahr";
+    render();
+  }
+
+  function renderTicks() {
+    const max = SLIDER[state.inUnit].max;
+    $("ticks").innerHTML = [0, .25, .5, .75, 1]
+      .map(f => `<span>${eur.format(max * f)}</span>`).join("");
+  }
+
+  function render() {
+    const Y = YEARS[state.year];
+    const input = Math.max(0, Number(amount.value) || 0);
+    const G = state.inUnit === "month" ? input * 12 : input;
+    const r = compute(G, Y);
+    const k = state.outUnit === "month" ? 1 / 12 : 1;
+    const per = v => eur.format(v * k);
+
+    $("year-hint").textContent = Y.prelim
+      ? "Steuer fix, SVS-Höchstgrundlage und Unfallversicherung voraussichtlich"
+      : "Endgültige Werte";
+
+    $("net-big").textContent = per(r.net);
+    $("gross-cap").textContent = per(G);
+
+    const g = Math.max(G, 1);
+    const parts = [["netto", Math.max(0, r.net) / g], ["svs", r.svs / g], ["steuer", r.tax / g]];
+    const total = parts.reduce((s, p) => s + p[1], 0) || 1;
+    for (const [id, share] of parts) {
+      const p = share / total * 100;
+      $("seg-" + id).style.width = p + "%";
+      $("pct-" + id).textContent = p >= 10 ? Math.round(p) + " %" : "";
+    }
+
+    $("c-net").textContent = per(r.net);
+    $("c-net-sub").textContent = G > 0 ? Math.round(r.net / G * 100) + " % vom Gewinn" : "–";
+    $("c-svs").textContent = per(r.svs);
+    $("c-svs-sub").textContent = r.pflicht ? pct(r.svs / g) + " vom Gewinn" : "nicht pflichtversichert";
+    $("c-tax").textContent = per(r.tax);
+    $("c-tax-sub").textContent = r.zve > Y.brackets[0] ? "Grenzsteuersatz " + pct(r.marginal) : "steuerfrei";
+
+    $("d-pv").textContent = per(r.pv);
+    $("d-kv").textContent = per(r.kv);
+    $("d-sv").textContent = per(r.sv);
+    $("d-uv").textContent = per(r.uv);
+    $("d-uv-note").textContent = "fix " + Y.uvMonth.toLocaleString("de-AT", { minimumFractionDigits: 2 }) + " €/Monat" + (Y.prelim ? "*" : "");
+    $("d-svs-total").textContent = per(r.svs);
+    $("d-bgl").textContent = r.pflicht ? per(r.bgl) : "–";
+
+    $("d-gewinn").textContent = per(r.gewinnSt);
+    $("d-gfb").textContent = "− " + per(r.gfb);
+    $("d-zve").textContent = per(r.zve);
+    $("d-tax").textContent = per(r.tax);
+    $("d-rates").textContent = pct(r.marginal) + " / " + pct(r.avg);
+
+    $("m-quote").textContent = G > 0 ? pct((r.svs + r.tax) / G) : "–";
+    $("m-reserve").textContent = per(r.svs + r.tax) + (state.outUnit === "month" ? " /Monat" : " /Jahr");
+    const next = compute(G + 100, Y);
+    $("m-marginal").textContent = G > 0 ? eur.format(next.net - r.net) : "–";
+
+    slider.style.setProperty("--fill", (Number(slider.value) / Number(slider.max) * 100) + "%");
+
+    const note = $("grenze-note");
+    note.hidden = r.pflicht || G === 0;
+    if (!note.hidden) {
+      $("grenze-text").innerHTML = `<b>Unter der Versicherungsgrenze.</b> Die Einkünfte nach Gewinnfreibetrag liegen unter ${eurCent.format(Y.minBgl)} im Jahr. Als Neue:r Selbständige:r bist du damit nicht pflichtversichert und zahlst keine SVS-Beiträge, auch keine Unfallversicherung. Eine freiwillige Versicherung (Opting-in) ist möglich. Überschreitest du die Grenze doch, melde das der SVS rechtzeitig, sonst kann ein Zuschlag von 9,3 % anfallen.`;
+    }
+  }
+
+  slider.addEventListener("input", () => { amount.value = slider.value; render(); });
+  amount.addEventListener("input", () => {
+    slider.value = Math.min(Math.max(0, Number(amount.value) || 0), Number(slider.max));
+    render();
+  });
+  $("y2026").addEventListener("click", () => setYear(2026));
+  $("y2027").addEventListener("click", () => setYear(2027));
+  $("in-month").addEventListener("click", () => setInUnit("month"));
+  $("in-year").addEventListener("click", () => setInUnit("year"));
+  $("out-month").addEventListener("click", () => setOutUnit("month"));
+  $("out-year").addEventListener("click", () => setOutUnit("year"));
+
+  renderTicks();
+  render();
+}
+</script>

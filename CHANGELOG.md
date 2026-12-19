@@ -1,0 +1,38 @@
+# Changelog
+
+## 2.1 · 19.12.2026
+
+### Neu
+- Öffentlich auf GitHub Pages: https://chris-lep.github.io/svs-steuer-rechner/. Ein GitHub-Actions-Workflow testet, baut, prüft, dass `dist/` aktuell ist, und veröffentlicht die Seite.
+- Footer: Datenschutzhinweis, Link zum Quellcode und Offenlegung nach § 25 Mediengesetz.
+- Meta-Beschreibung für Suchmaschinen; der Build übernimmt sie in die Offline-Datei.
+
+### Geändert
+- Unfallversicherung 2027 (voraussichtlich) €13,56 statt €13,55: Fortschreibung des SVS-Werts 2026 (€12,96) statt des WKO-Werts (€12,95). Referenzbeispiel 2027 bei €42.000: SVS 9.948,02, Steuer 3.154,96, Netto 28.897,03.
+- Der Hinweis unter der Versicherungsgrenze nimmt den Betrag aus den Jahreswerten statt aus festem Text.
+- `LICENSE` nennt den Rechteinhaber.
+
+## 2.0.1 · 19.12.2026
+
+### Korrigiert
+- Der Hinweis „Unter der Versicherungsgrenze“ war in der Offline-Datei immer sichtbar, auch bei ausreichendem Gewinn. Ursache: `.note{display:flex}` hat das `hidden`-Attribut überstimmt. Die Seite enthält jetzt `[hidden]{display:none!important}`; ein Test sichert das ab. Die Rechenwerte waren nicht betroffen.
+
+## 2.0 · 19.12.2026
+
+### Neu
+- Gewinn wahlweise pro Monat oder pro Jahr eingeben; beim Umschalten wird der Wert umgerechnet und der Regler angepasst.
+- Umschalter für das Jahr 2026/2027 (Standard 2027). Voraussichtliche Werte 2027 sind gekennzeichnet.
+- Kennzahl „Jeder weitere €100 Gewinn bringt netto“.
+- Dunkles Design passend zur Systemeinstellung.
+- Werte-Tabelle 2026/2027 und erweiterte Quellenliste im Footer.
+- Ausführlicherer Haftungsausschluss und Versionsvermerk im Footer.
+- Projektstruktur mit Dokumentation, Tests und Build-Skript für die Offline-Datei.
+
+### Korrigiert
+- Der Gewinnfreibetrag mindert jetzt auch die SVS-Beitragsgrundlage, weil die SVS mit den Einkünften laut Steuerbescheid rechnet. Die Beitragsgrundlage wird dafür als Fixpunkt berechnet. Bei €3.500 Monatsgewinn sinkt die SVS-Schätzung dadurch um etwa €106 im Monat.
+- Die Versicherungsgrenze wird mit den Einkünften nach Gewinnfreibetrag verglichen und greift damit ab etwa €7.780 Jahresgewinn.
+- Unter der Versicherungsgrenze fällt keine Unfallversicherung an.
+
+## 1.0 · 03.07.2026
+
+- Erste Version: monatlicher Gewinn, SVS-Beiträge und Einkommensteuer 2026, Anzeige pro Monat oder Jahr.
