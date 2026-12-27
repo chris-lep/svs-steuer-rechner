@@ -61,7 +61,7 @@ svs-steuer-rechner/
 
 ## Entwickeln
 
-Voraussetzungen: Node.js 20+, Python 3.8+, npm (nur für den Build).
+Voraussetzungen: Node.js 20+, Python 3.12+, npm (nur für den Build).
 
 ```bash
 node --test                     # Rechenlogik testen

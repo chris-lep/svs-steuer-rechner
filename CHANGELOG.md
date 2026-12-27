@@ -2,6 +2,18 @@
 
 Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.PATCH. Jede Version hat ein Git-Tag `vX.Y.Z` und ein GitHub Release. Ältere Einträge hießen bis 2.0.1 teils nur „2.0“ und „1.0“.
 
+## 2.1.2 · 27.12.2026
+
+### Korrigiert
+- Beträge mit Tausenderpunkt oder Dezimalkomma werden richtig gelesen. Bisher wurde aus `3.500` ein Gewinn von €3,50. Das Feld zeigt Beträge jetzt selbst mit Tausenderpunkt an und markiert ungültige Eingaben.
+- Umschalten zwischen Eingabe pro Monat und pro Jahr ändert den Gewinn nicht mehr. Bisher wurde auf die Schrittweite des Reglers gerundet, aus €3.450 im Monat wurden €41.500 statt €41.400 im Jahr.
+- Der Regler zeigt den Tastaturfokus auch in Firefox.
+- Das Ocker der Einkommensteuer ist im hellen Design etwas dunkler, damit Text darauf besser lesbar ist.
+
+### Geändert
+- Der Build entpackt die Schriftpakete mit dem sicheren `data`-Filter und braucht dafür Python 3.12+.
+- Dokumentation gestrafft und interne Notizen entfernt. Die Rechnung ändert sich nicht.
+
 ## 2.1.1 · 19.12.2026
 
 ### Geändert

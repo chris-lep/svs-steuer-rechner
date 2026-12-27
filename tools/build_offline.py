@@ -14,7 +14,7 @@ Dieses Skript
   5. schreibt dist/svs-steuer-rechner-offline.html.
 
 Aufruf (aus dem Projektordner):  python3 tools/build_offline.py
-Voraussetzungen: Python 3.8+, npm im PATH, Netzzugang zur npm-Registry.
+Voraussetzungen: Python 3.12+, npm im PATH, Netzzugang zur npm-Registry.
 """
 
 import base64
@@ -62,7 +62,7 @@ def fetch_package(spec: str, workdir: Path) -> Path:
     tarball = workdir / result.stdout.strip().splitlines()[-1]
     target = workdir / tarball.stem
     with tarfile.open(tarball) as tar:
-        tar.extractall(target)
+        tar.extractall(target, filter="data")
     return target / "package"
 
 

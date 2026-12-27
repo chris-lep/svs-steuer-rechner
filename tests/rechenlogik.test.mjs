@@ -21,10 +21,10 @@ function loadLogic() {
   const end = html.indexOf(END_MARKER);
   assert.ok(start > 0 && end > start, "Markierungen im Script nicht gefunden");
   const code = html.slice(start, end);
-  return new Function(`${code}; return { compute, incomeTax, marginalRate, grundfreibetrag, YEARS };`)();
+  return new Function(`${code}; return { compute, incomeTax, marginalRate, grundfreibetrag, parseAmount, formatAmount, toAnnual, fromAnnual, YEARS };`)();
 }
 
-const { compute, incomeTax, marginalRate, grundfreibetrag, YEARS } = loadLogic();
+const { compute, incomeTax, marginalRate, grundfreibetrag, parseAmount, formatAmount, toAnnual, fromAnnual, YEARS } = loadLogic();
 const near = (actual, expected, tol, msg) =>
   assert.ok(Math.abs(actual - expected) <= tol, `${msg}: ${actual} statt ${expected}`);
 
@@ -110,6 +110,35 @@ test("Netto + SVS + Steuer ergibt immer den Gewinn", () => {
     const r = compute(G, YEARS[2027]);
     near(r.net + r.svs + r.tax, G, CENT, `Summe bei ${G}`);
   }
+});
+
+test("Eingabe: Tausenderpunkte und Dezimalkomma werden richtig gelesen", () => {
+  // Regression 2.1.2: „3.500“ wurde als 3,50 € gelesen.
+  const cases = {
+    "3500": 3500, "3.500": 3500, "3,500": 3500, "3 500": 3500, "€ 3.500": 3500,
+    "42.000": 42000, "1.000.000": 1000000, "3500,50": 3500.5, "3500.50": 3500.5,
+    "3.500,50": 3500.5, "3,500.50": 3500.5, "3,5": 3.5, "3500,": 3500, "": 0,
+  };
+  for (const [text, expected] of Object.entries(cases)) {
+    assert.equal(parseAmount(text), expected, `Eingabe „${text}“`);
+  }
+  for (const text of ["-500", "abc", "1e5", "3.50.0", "3.500,50,1", ","]) {
+    assert.equal(parseAmount(text), null, `Eingabe „${text}“ ist ungültig`);
+  }
+});
+
+test("Eingabe: angezeigte Beträge werden wieder gleich gelesen", () => {
+  assert.equal(formatAmount(3500), "3.500");
+  assert.equal(formatAmount(41500 / 12), "3.458,33");
+  for (const v of [0, 50, 999, 3500, 3458.33, 41400, 120000, 1234567.5]) {
+    assert.equal(parseAmount(formatAmount(v)), v, `Betrag ${v}`);
+  }
+});
+
+test("Eingabe: Umschalten Monat/Jahr ändert den Gewinn nicht", () => {
+  // Regression 2.1.2: 3.450 im Monat wurden zu 41.500 statt 41.400 im Jahr.
+  assert.equal(formatAmount(fromAnnual(toAnnual(3450, "month"), "year")), "41.400");
+  assert.equal(formatAmount(fromAnnual(toAnnual(41400, "year"), "month")), "3.450");
 });
 
 test("Seite: das hidden-Attribut überstimmt eigene display-Regeln", () => {

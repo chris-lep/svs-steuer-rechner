@@ -4,7 +4,7 @@ Anleitung für Claude-Code-Sessions in diesem Projekt. Zuerst diese Datei lesen,
 
 ## Worum es geht
 
-Ein Rechner (eine einzelne HTML-Datei mit CSS und JavaScript, ohne Framework) für Neue Selbständige in Österreich, also Selbständige ohne Gewerbeschein und ohne eigene Kammer (nicht berufsspezifisch; Physiotherapie war nur der Ausgangsfall). Aus dem Gewinn vor SVS und Steuer berechnet er endgültige SVS-Beiträge, Einkommensteuer und Netto für 2026 oder 2027. Sprache der Oberfläche und der Doku: Deutsch (Österreich).
+Ein Rechner (eine einzelne HTML-Datei mit CSS und JavaScript, ohne Framework) für Neue Selbständige in Österreich, also Selbständige ohne Gewerbeschein und ohne eigene Kammer (nicht berufsspezifisch). Aus dem Gewinn vor SVS und Steuer berechnet er endgültige SVS-Beiträge, Einkommensteuer und Netto für 2026 oder 2027. Sprache der Oberfläche und der Doku: Deutsch (Österreich).
 
 ## Befehle
 
@@ -46,7 +46,7 @@ Warum das so ist: `docs/berechnung.md`.
 
 ## Bewusst nicht abgebildet
 
-Andere Einkünfte (Dienstverhältnis, Pension) und Mehrfachversicherung, investitionsbedingter Gewinnfreibetrag, Absetzbeträge wie Familienbonus, Sonderausgaben, Umsatzsteuer, vorläufige Beitragsvorschreibung der ersten Jahre. Der Nutzer hat am 19.12.2026 entschieden, ein Dienstverhältnis vorerst nicht als Eingabe aufzunehmen. Details und Hinweise für eine spätere Erweiterung: `docs/annahmen-und-grenzen.md`.
+Andere Einkünfte (Dienstverhältnis, Pension) und Mehrfachversicherung, investitionsbedingter Gewinnfreibetrag, Absetzbeträge wie Familienbonus, Sonderausgaben, Umsatzsteuer, vorläufige Beitragsvorschreibung der ersten Jahre. Ein Dienstverhältnis ist vorerst bewusst nicht als Eingabe vorgesehen. Details und Hinweise für eine spätere Erweiterung: `docs/annahmen-und-grenzen.md`.
 
 ## Veröffentlichte Version
 
@@ -81,4 +81,4 @@ Ablauf:
 
 - `node --test` grün.
 - `python3 tools/build_offline.py` läuft durch.
-- `dist/` im Browser öffnen: Regler, Umschalter (Jahr, Eingabe pro Monat/Jahr, Anzeige pro Monat/Jahr), Hinweis unter der Versicherungsgrenze, helles und dunkles Systemdesign, Breite 400 px ohne seitliches Scrollen.
+- `dist/` im Browser öffnen: Betragsfeld (auch `3.500` und `3500,50`), Regler, Umschalter (Jahr, Eingabe pro Monat/Jahr, Anzeige pro Monat/Jahr), Hinweis unter der Versicherungsgrenze, helles und dunkles Systemdesign, Breite 400 px ohne seitliches Scrollen.

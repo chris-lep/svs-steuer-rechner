@@ -37,7 +37,7 @@ Obergrenzen der Tarifstufen in Euro:
 | 50 % bis | 1.000.000 | 1.000.000 |
 | 55 % darüber | | |
 
-2026: Anhebung um 1,733 % (zwei Drittel der Inflation von 2,6 %). 2027: Anhebung um 2,27 % (zwei Drittel der Inflation von 3,4 %), verordnet mit BGBl. II Nr. 260/2026. Einzelne Grenzen weichen um wenige Euro von „Wert 2026 × 1,0227“ ab; maßgeblich sind die Beträge der Verordnung. Die Stufe von 1 Mio. € wird nicht valorisiert; der 55-%-Satz ist bis 2029 befristet.
+2026: Anhebung um 1,733 % (zwei Drittel der Inflation von 2,6 %). 2027: Anhebung um 2,27 % (zwei Drittel der Inflation von 3,4 %), verordnet mit BGBl. II Nr. 260/2026 (Beträge am 27.12.2026 mit dem Verordnungstext verglichen). Einzelne Grenzen weichen um wenige Euro von „Wert 2026 × 1,0227“ ab; maßgeblich sind die Beträge der Verordnung. Die Stufe von 1 Mio. € wird nicht valorisiert; der 55-%-Satz ist bis 2029 befristet.
 
 ## Gewinnfreibetrag (§ 10 EStG)
 

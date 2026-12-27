@@ -38,19 +38,22 @@ Ohne Zugriff auf `document`; die Tests laden genau diesen Abschnitt.
 | `incomeTax(zve, brackets)` | Tarifsteuer |
 | `marginalRate(zve, brackets)` | Grenzsteuersatz |
 | `grundfreibetrag(gewinn)` | 15 % bis €33.000 |
+| `parseAmount(text)`, `formatAmount(v)` | Betrag aus dem Eingabetext lesen (`3.500`, `3500,50`; `null` bei ungültiger Eingabe) und mit Tausenderpunkt anzeigen |
+| `toAnnual(v, unit)`, `fromAnnual(G, unit)` | Umrechnung zwischen Eingabeeinheit und Jahresgewinn |
 | `compute(G, Y)` | Hauptfunktion; gibt alle Jahresbeträge zurück (`pflicht`, `bgl`, `pv`, `kv`, `sv`, `uv`, `svs`, `gewinnSt`, `gfb`, `zve`, `tax`, `net`, `marginal`, `avg`) |
 
 ### Abschnitt „Zustand und DOM“ (Oberfläche)
 
-- `state = { year, inUnit, outUnit }`: Jahr, Eingabe pro Monat/Jahr, Anzeige pro Monat/Jahr.
-- `setYear`, `setInUnit`, `setOutUnit`: setzen den Zustand und die `aria-pressed`-Attribute. `setInUnit` rechnet den Eingabewert um (× 12 oder ÷ 12), rundet auf die Schrittweite und passt den Regler an.
-- `render()`: liest die Eingabe, rechnet sie in einen Jahresgewinn um, ruft `compute` auf und schreibt alle Werte. Für die Kennzahl „weitere €100“ ruft es `compute` ein zweites Mal mit `G + 100` auf.
+- `state = { year, inUnit, outUnit, profit }`: Jahr, Eingabe pro Monat/Jahr, Anzeige pro Monat/Jahr, exakter Jahresgewinn.
+- `setYear`, `setInUnit`, `setOutUnit`: setzen den Zustand und die `aria-pressed`-Attribute. `setInUnit` zeigt den unveränderten Jahresgewinn in der neuen Einheit an und passt den Regler an; gerundet wird nur die Anzeige.
+- `readAmount`, `showAmount`, `syncSlider`: lesen den Jahresgewinn aus dem Feld, zeigen ihn im Feld an und stellen den Regler danach. Ungültige Eingaben zählen als 0 und sind mit `aria-invalid` markiert.
+- `render()`: ruft `compute` mit `state.profit` auf und schreibt alle Werte. Für die Kennzahl „weitere €100“ ruft es `compute` ein zweites Mal mit `G + 100` auf.
 - Eingabefeld und Regler sind gekoppelt; das Feld erlaubt Werte über dem Reglermaximum.
 
 ## Tests
 
-`tests/rechenlogik.test.mjs` nutzt den eingebauten Testrunner von Node (`node --test`). Er liest die Quelldatei, schneidet den Logik-Abschnitt aus und führt ihn mit `new Function` aus. Geprüft werden Tarif, Grundfreibetrag, die Referenzbeispiele 2026 und 2027, die Fixpunkt-Gleichung, Versicherungsgrenze, Mindest- und Höchstbeitragsgrundlage, steigendes Netto oberhalb der Grenze und dass Netto + SVS + Steuer den Gewinn ergibt.
+`tests/rechenlogik.test.mjs` nutzt den eingebauten Testrunner von Node (`node --test`). Er liest die Quelldatei, schneidet den Logik-Abschnitt aus und führt ihn mit `new Function` aus. Geprüft werden das Lesen und Anzeigen von Beträgen, das Umschalten der Eingabeeinheit, Tarif, Grundfreibetrag, die Referenzbeispiele 2026 und 2027, die Fixpunkt-Gleichung, Versicherungsgrenze, Mindest- und Höchstbeitragsgrundlage, steigendes Netto oberhalb der Grenze und dass Netto + SVS + Steuer den Gewinn ergibt.
 
 ## Build
 
-`tools/build_offline.py` lädt die drei Schriften als woff2 aus den `@fontsource`-Paketen (npm, Version fixiert), bettet sie als Base64 ein, entfernt Google-Fonts-Links und claude.ai-Metatags, ergänzt das HTML-Grundgerüst und schreibt `dist/`. Das Ergebnis macht keine Anfragen an andere Server (außer beim Klick auf Quellenlinks). Größe etwa 257 KB, fast alles Schriften.
+`tools/build_offline.py` lädt die drei Schriften als woff2 aus den `@fontsource`-Paketen (npm, Version fixiert), bettet sie als Base64 ein, entfernt Google-Fonts-Links und claude.ai-Metatags, ergänzt das HTML-Grundgerüst und schreibt `dist/`. Das Ergebnis macht keine Anfragen an andere Server (außer beim Klick auf Quellenlinks). Größe etwa 260 KB, fast alles Schriften.

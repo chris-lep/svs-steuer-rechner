@@ -17,7 +17,7 @@ Diese Punkte sind eine Orientierung und keine Rechtsberatung. Bei Unsicherheit, 
 ## 3. Impressum (Offenlegung nach Mediengesetz)
 
 - Eine Website in Österreich ist ein Medium im Sinn des Mediengesetzes. Für kleine Websites verlangt § 25 Abs. 5 MedienG nach Auskunft des Unternehmensserviceportals Name, Gegenstand der Tätigkeit und Wohnort bzw. Sitz, ständig leicht auffindbar.
-- Die Offenlegungspflicht hängt nicht an journalistischen Inhalten: Jede Website ist ein Medium. § 25 Abs. 5 senkt für kleine Websites nur den Umfang. Der Footer der Seite enthält deshalb eine kurze Offenlegung (Medieninhaber mit Wohnort, grundlegende Richtung), wie in derstandard-feeds. Ein Impressum nach § 5 ECG ist nur für kommerzielle Dienste nötig.
+- Die Offenlegungspflicht hängt nicht an journalistischen Inhalten: Jede Website ist ein Medium. § 25 Abs. 5 senkt für kleine Websites nur den Umfang. Der Footer der Seite enthält deshalb eine kurze Offenlegung (Medieninhaber mit Wohnort, grundlegende Richtung). Ein Impressum nach § 5 ECG ist nur für kommerzielle Dienste nötig.
 - Quellen: [USP: Offenlegungspflicht § 25 MedienG](https://www.usp.gv.at/themen/brancheninformationen/information-und-kommunikation/offenlegungspflicht-gemaess-para-25-mediengesetz.html), [WKO: Informationspflichten nach dem Mediengesetz](https://www.wko.at/internetrecht/informationspflichten-nach-dem-mediengesetz-fuer-websites).
 
 ## 4. Datenschutz

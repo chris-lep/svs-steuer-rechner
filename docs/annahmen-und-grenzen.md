@@ -23,18 +23,17 @@ Der Rechner deckt einen klar umrissenen Fall ab. Dieses Dokument beschreibt ihn,
 
 | Thema | Wirkung auf das Ergebnis | Hinweis für eine Erweiterung |
 |---|---|---|
-| Dienstverhältnis oder Pension neben der Selbständigkeit | Steuer zu niedrig (höhere Progression), SVS evtl. zu hoch (gemeinsame Höchstbeitragsgrundlage, keine Mindestbeitragsgrundlage) | Gesamteinkommen versteuern, einbehaltene Lohnsteuer abziehen; Mehrfachversicherung: Mindestbeitragsgrundlage entfällt, wenn die ASVG-Einkünfte die Geringfügigkeitsgrenze erreichen; gemeinsame Höchstbeitragsgrundlage (2026: €97.020); 13./14. Gehalt mit festen Sätzen. Am 19.12.2026 bewusst zurückgestellt. |
+| Dienstverhältnis oder Pension neben der Selbständigkeit | Steuer zu niedrig (höhere Progression), SVS evtl. zu hoch (gemeinsame Höchstbeitragsgrundlage, keine Mindestbeitragsgrundlage) | Gesamteinkommen versteuern, einbehaltene Lohnsteuer abziehen; Mehrfachversicherung: Mindestbeitragsgrundlage entfällt, wenn die ASVG-Einkünfte die Geringfügigkeitsgrenze erreichen; gemeinsame Höchstbeitragsgrundlage (2026: €97.020); 13./14. Gehalt mit festen Sätzen. Vorerst bewusst nicht enthalten. |
 | Investitionsbedingter Gewinnfreibetrag | Steuer und SVS zu hoch, wenn investiert wird | Eingabe „begünstigte Investitionen“, Staffel 13 % / 7 % / 4,5 % über €33.000; Wertpapiere 2027 bis 2029 nicht begünstigt |
 | Absetzbeträge (Familienbonus Plus, Alleinverdiener, Unterhalt) | Steuer zu hoch | Werden von der Tarifsteuer abgezogen, nicht vom Einkommen; Familienbonus ist auf die Steuer begrenzt |
 | Sonderausgaben, außergewöhnliche Belastungen, Kirchenbeitrag | Steuer zu hoch | mindern das Einkommen vor dem Tarif |
 | Betriebsausgabenpauschalierung (Basispauschalierung, Kleinunternehmerpauschalierung) | abhängig vom Fall | Eingabe Umsatz statt Gewinn; nur Grundfreibetrag möglich |
 | Umsatzsteuer | keine, wenn der Gewinn ohne Umsatzsteuer eingegeben wird | Heilbehandlungen (z. B. Physiotherapie) sind in der Regel unecht befreit; andere Berufe sind bis zur Kleinunternehmergrenze befreit oder verrechnen Umsatzsteuer. Für den Rechner zählen in jedem Fall Einnahmen und Ausgaben ohne Umsatzsteuer. |
-| Vorläufige Beitragsvorschreibung der ersten drei Jahre | Liquidität: anfangs geringere Vorschreibung, später Nachzahlung | Zahlungsverlauf mit Mindestvorschreibung und Nachbemessung darstellen; Selbständigenvorsorge wird nicht nachbemessen. Am 19.12.2026 bewusst zurückgestellt. |
+| Vorläufige Beitragsvorschreibung der ersten drei Jahre | Liquidität: anfangs geringere Vorschreibung, später Nachzahlung | Zahlungsverlauf mit Mindestvorschreibung und Nachbemessung darstellen; Selbständigenvorsorge wird nicht nachbemessen. Vorerst bewusst nicht enthalten. |
 | Einkommensteuer-Vorauszahlungen | nur Zeitpunkt der Zahlung | Vorauszahlungen richten sich nach dem letzten Bescheid |
 | Beitragszuschlag bei verspäteter Meldung (9,3 %) | SVS zu niedrig, falls die Überschreitung der Versicherungsgrenze nicht rechtzeitig gemeldet wird | als Hinweis im Rechner enthalten |
 | Teiljahr (Beginn oder Ende unterm Jahr) | SVS zu niedrig oder zu hoch | Grenzen und Unfallversicherung monatsweise, Versicherungsgrenze anteilig |
 | Freiwillige Versicherung unter der Grenze (Opting-in), Höherversicherung | SVS zu niedrig | als Hinweis im Rechner enthalten |
-| Selbständigenvorsorge bei Ärztinnen/Ärzten nach FSVG | nicht relevant für den Zielfall | |
 
 ## Vereinfachungen innerhalb des abgedeckten Falls
 
