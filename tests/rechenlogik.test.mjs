@@ -149,7 +149,7 @@ test("Seite: das hidden-Attribut überstimmt eigene display-Regeln", () => {
 });
 
 test("Versionsvermerk im Footer = neuester Eintrag in CHANGELOG.md", () => {
-  // Versionen haben immer drei Teile (MAJOR.MINOR.PATCH), siehe CLAUDE.md.
+  // Versionen haben immer drei Teile (MAJOR.MINOR.PATCH), siehe docs/veroeffentlichung.md.
   const html = readFileSync(SOURCE, "utf8");
   const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
   const footer = html.match(/Version (\S+) · Werte recherchiert am/);

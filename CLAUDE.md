@@ -58,24 +58,7 @@ Keine Links zu Claude-Sessions oder claude.ai-Artifacts in Dateien, Commits oder
 
 ## Versionen und Releases
 
-Versionen haben immer drei Teile, MAJOR.MINOR.PATCH ([Semantic Versioning](https://semver.org/lang/de/)):
-
-- **PATCH** (2.1.0 → 2.1.1): Korrekturen, aktualisierte oder endgültig kundgemachte Werte, Textänderungen.
-- **MINOR** (2.1.x → 2.2.0): neue Funktionen oder ein neues Jahr.
-- **MAJOR** (2.x → 3.0.0): grundlegend anderes Rechenmodell oder andere Bedienung.
-
-Ablauf:
-
-1. Änderung in `src/`, Tests und Doku wie oben.
-2. Oben in `CHANGELOG.md` einen Eintrag `## X.Y.Z · TT.MM.JJJJ` anlegen und im Footer von `src/` `Version X.Y.Z` setzen. Ein Test prüft, dass beide übereinstimmen.
-3. `node --test`, `python3 tools/build_offline.py`, alles committen, auch `dist/`.
-4. Tag setzen: `git tag -a vX.Y.Z -m "Version X.Y.Z"`.
-5. Pushen: `git push origin main vX.Y.Z`. Der Workflow veröffentlicht die Seite.
-6. GitHub Release mit dem CHANGELOG-Eintrag als Text und der Offline-Datei als Download:
-   ```bash
-   awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > /tmp/notes.md
-   gh release create vX.Y.Z dist/svs-steuer-rechner-offline.html --title "X.Y.Z" --notes-file /tmp/notes.md
-   ```
+Versionsregeln und Ablauf: `docs/veroeffentlichung.md`.
 
 ## Prüfen nach Änderungen
 

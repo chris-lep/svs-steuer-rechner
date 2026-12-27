@@ -6,6 +6,7 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.P
 
 ### Geändert
 - Quellenliste in `docs/werte-und-quellen.md`: Link zu steuerboard.pro entfernt, weil manche Netzwerkfilter die Seite sperren. Die Werte sind durch die übrigen Quellen belegt.
+- `docs/veroeffentlichung.md` beschreibt jetzt Hosting, Versionen und Releases.
 
 ## 2.1.2 · 27.12.2026
 
@@ -17,7 +18,7 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.P
 
 ### Geändert
 - Der Build entpackt die Schriftpakete mit dem sicheren `data`-Filter und braucht dafür Python 3.12+.
-- Dokumentation gestrafft und interne Notizen entfernt. Die Rechnung ändert sich nicht.
+- Dokumentation gestrafft. Die Rechnung ändert sich nicht.
 
 ## 2.1.1 · 19.12.2026
 
@@ -37,7 +38,7 @@ Versionen nach [Semantic Versioning](https://semver.org/lang/de/): MAJOR.MINOR.P
 - Unfallversicherung 2027 (voraussichtlich) €13,56 statt €13,55: Fortschreibung des SVS-Werts 2026 (€12,96) statt des WKO-Werts (€12,95). Referenzbeispiel 2027 bei €42.000: SVS 9.948,02, Steuer 3.154,96, Netto 28.897,03.
 - Der Hinweis unter der Versicherungsgrenze nimmt den Betrag aus den Jahreswerten statt aus festem Text.
 - `LICENSE` nennt den Rechteinhaber.
-- Versionen haben jetzt immer drei Teile; ein Test prüft, dass Footer und CHANGELOG dieselbe Version nennen. Ablauf für Releases in `CLAUDE.md`.
+- Versionen haben jetzt immer drei Teile; ein Test prüft, dass Footer und CHANGELOG dieselbe Version nennen. Der Ablauf für Releases ist dokumentiert.
 
 ## 2.0.1 · 19.12.2026
 
