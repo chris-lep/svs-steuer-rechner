@@ -77,6 +77,5 @@ Weitere Quellen (Fachmedien und Beratungskanzleien):
 - finanzinfo.at: [SVS-Rechner, Beitragsgrundlage mit Gewinnfreibetrag](https://finanzinfo.at/business/svs-rechner/)
 - finanzinfo.at: [Sozialversicherung 2026 und Werte 2027](https://finanzinfo.at/steuern/sozialversicherung/)
 - gruendungslotse.at: [SVS-Beiträge 2027](https://www.gruendungslotse.at/blog/svs-beitraege-2027/)
-- steuerboard.pro: [SVS-Beiträge 2026 und 2027](https://steuerboard.pro/steuerwissen/svs-beitraege-werte)
 
 Sobald die Sozialversicherung die Werte 2027 kundmacht (üblicherweise auf sozialversicherung.at unter „Werte“), die voraussichtlichen Werte damit ersetzen und `prelim` auf `false` setzen. Ablauf: [jahreswechsel.md](jahreswechsel.md).
